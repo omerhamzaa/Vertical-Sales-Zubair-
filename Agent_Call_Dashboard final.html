@@ -425,6 +425,10 @@ body.tm-dark .app-footer .sep{color:#2d3a4f}
 #page-teamkpi .sales-in{background:#0f1829;border-color:#1e2a40;color:#e2e8f0}
 #page-teamkpi .sales-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.18)}
 #page-teamkpi #tkTgtCard{background:#151d2e;border-color:#1e2a40}
+#tkColList .cg{font-size:12.5px;color:#cbd5e1}
+#tkColList .cg b{display:block;color:var(--gold);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+#tkColList label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;cursor:pointer;white-space:nowrap}
+#tkColList input{accent-color:var(--gold);width:15px;height:15px}
 #page-teamkpi #tkTgtCard .card-h{border-bottom-color:#1e2a40}
 #page-teamkpi #tkTgtCard .field input{background:#0f1829;border-color:#1e2a40;color:#e2e8f0}
 #page-teamkpi #tkTgtCard .field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.18)}
@@ -555,7 +559,61 @@ table.team td.pos{color:var(--green);font-weight:700}table.team td.neg{color:var
 .team-kpi .tg{font-size:12px;color:var(--muted);margin-top:6px}.team-kpi .tg b{color:var(--text)}
 .team-kpi .bar-w{height:8px;border-radius:4px;background:#e2e8f0;margin-top:12px;overflow:hidden}.team-kpi .bar-w i{display:block;height:100%;border-radius:4px;background:var(--acc)}
 @media (max-width:1100px){.tgt-grid{grid-template-columns:repeat(2,1fr)}}
-@media print{.topbar,.picker,.btn,.tabs,#syncPanel,.mode-tog,.shot,.vz-filters,#tmTgtCard,#tkTgtCard{display:none!important}.wrap{padding:0}.kpi,.card{box-shadow:none}}
+
+/* ===== Ahsan Team - KPI: print / PDF layout (A4 landscape, light, full-width tables) ===== */
+.tk-print-head{display:none}
+@media print{
+  body:has(#page-teamkpi.active){background:#fff!important}
+  body:has(#page-teamkpi.active) .app-footer{color:#475569!important;border-top:1px solid #cbd5e1!important;padding:8px 0 0!important;margin-top:8px!important;font-size:10px!important}
+  body:has(#page-teamkpi.active) .app-footer b{color:#0f172a!important}
+  #page-teamkpi{background:#fff!important;padding:0!important;min-height:0!important;animation:none!important}
+  #page-teamkpi,#page-teamkpi *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #page-teamkpi .tk-print-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+  #page-teamkpi .tk-print-head h1{font-size:18px;font-weight:800;color:#0b1120;margin:0;letter-spacing:-.01em}
+  #page-teamkpi .tk-print-head .s{font-size:11px;color:#475569;margin-top:3px}
+  #page-teamkpi .tk-print-head .r{font-size:10.5px;color:#475569;text-align:right;line-height:1.5;white-space:nowrap}
+  #page-teamkpi .tk-print-head b{color:#0b1120}
+  #page-teamkpi .kpis{grid-template-columns:repeat(5,1fr)!important;gap:8px!important;margin-bottom:10px!important}
+  #page-teamkpi .kpi,#page-teamkpi .team-kpi{background:#fff!important;border:1px solid #cbd5e1!important;box-shadow:none!important;padding:9px 11px!important;break-inside:avoid}
+  #page-teamkpi .kpi .lbl{color:#475569!important;font-size:9.5px!important}
+  #page-teamkpi .team-kpi .big{color:#0b1120!important;font-size:17px!important;margin-top:4px!important}
+  #page-teamkpi .team-kpi .tg{color:#475569!important;font-size:9.5px!important}
+  #page-teamkpi .team-kpi .tg b{color:#0b1120!important}
+  #page-teamkpi .team-kpi .bar-w{background:#e2e8f0!important;height:5px!important;margin-top:6px!important}
+  #page-teamkpi .card{background:#fff!important;border:1px solid #cbd5e1!important;box-shadow:none!important;margin-bottom:10px!important;overflow:visible!important}
+  #page-teamkpi .card-h{padding:7px 10px!important;border-bottom:1px solid #cbd5e1!important}
+  #page-teamkpi .card-h h3{color:#0b1120!important;font-size:13px!important}
+  #page-teamkpi .card-h p{display:none!important}
+  #page-teamkpi .badge.b{background:#f6efdc!important;color:#7a5c12!important}
+  #page-teamkpi .card-b{padding:0!important}
+  #page-teamkpi .tbl-wrap{overflow:visible!important;max-height:none!important}
+  #page-teamkpi table.team{width:100%!important;min-width:0!important;font-size:9.5px!important;border-collapse:collapse}
+  #page-teamkpi table.team thead{display:table-header-group}
+  #page-teamkpi table.team tr{break-inside:avoid}
+  #page-teamkpi table.team th,#page-teamkpi table.team td{padding:4px 5px!important;white-space:nowrap;position:static!important}
+  #page-teamkpi table.team thead th{background:#eef2f7!important;color:#334155!important;border-bottom:1px solid #cbd5e1!important;font-size:8.5px!important}
+  #page-teamkpi table.team thead tr.grp th{background:#0b1120!important;color:#fff!important}
+  #page-teamkpi table.team thead tr.grp th.g-cz,#page-teamkpi table.team thead tr.grp th.g-bx,#page-teamkpi table.team thead tr.grp th.g-mh{background:#0b1120!important;color:#e8c876!important}
+  #page-teamkpi table.team tbody td{color:#1e293b!important;border-bottom:1px solid #e2e8f0!important;background:#fff!important}
+  #page-teamkpi table.team tbody tr:nth-child(even) td{background:#f8fafc!important}
+  #page-teamkpi table.team tbody td b{color:#0b1120!important}
+  #page-teamkpi table.team tbody td small{color:#64748b!important;font-size:8px!important}
+  #page-teamkpi table.team td.pos{color:#15803d!important}
+  #page-teamkpi table.team td.neg{color:#b91c1c!important}
+  #page-teamkpi table.team td.zero{color:#94a3b8!important}
+  #page-teamkpi table.team td.sep,#page-teamkpi table.team th.sep{border-left:1px solid #cbd5e1!important}
+  #page-teamkpi table.team tfoot td{background:var(--gold)!important;color:#0b1120!important;font-weight:800}
+  #page-teamkpi .ach{font-size:9.5px!important;gap:5px!important}
+  #page-teamkpi .ach i{background:#e2e8f0!important;width:38px!important;height:6px!important}
+  #page-teamkpi .st{font-size:8.5px!important;padding:2px 6px!important}
+  #page-teamkpi .st.g{background:#dcfce7!important;color:#15803d!important}
+  #page-teamkpi .st.a{background:#fef3c7!important;color:#b45309!important}
+  #page-teamkpi .st.r{background:#fee2e2!important;color:#b91c1c!important}
+  #page-teamkpi .sales-in{border:none!important;background:transparent!important;color:#1e293b!important;width:48px!important;text-align:right;padding:0!important}
+  /* the empty Report-button column is not printed */
+  #page-teamkpi table.team tbody tr>td:last-child,#page-teamkpi table.team tfoot tr>td:last-child,#page-teamkpi table.team thead tr.grp>th:last-child{display:none!important}
+}
+@media print{.topbar,.picker,.btn,.tabs,#syncPanel,.mode-tog,.shot,.vz-filters,#tmTgtCard,#tkTgtCard,#tkColCard{display:none!important}.wrap{padding:0}.kpi,.card{box-shadow:none}}
 .pwd-ov{position:fixed;inset:0;z-index:998;background:rgba(7,19,39,.62);display:flex;align-items:center;justify-content:center;padding:20px}
 #pwdLink{cursor:pointer;text-decoration:underline}
 .combo{position:relative}
@@ -1141,20 +1199,29 @@ table.team td.pos{color:var(--green);font-weight:700}table.team td.neg{color:var
 
 <!-- =============== AHSAN TEAM - KPI PAGE (same as Team Ahsan; dials & minutes from the KPI form Google Sheet) =============== -->
 <section class="page wrap" id="page-teamkpi" style="padding-top:0">
+  <div class="tk-print-head"><div><h1>Ahsan Team – KPI Performance Report</h1><div class="s" id="tkPhSub">—</div></div><div class="r" id="tkPhRight">—</div></div>
   <div class="picker" style="grid-template-columns:1fr 1fr 1.2fr auto">
     <div class="field"><label>From Date</label><input type="date" id="tkFrom"></div>
     <div class="field"><label>To Date</label><input type="date" id="tkTo"></div>
     <div class="field"><label>Team Lead</label><select id="tkTL"><option value="">All team leads</option></select></div>
     <div style="display:flex;gap:8px">
       <button class="btn" id="tkReset">Reset</button>
+      <button class="btn" id="tkColBtn">▦ Columns</button>
       <button class="btn" id="tkTgtBtn">⚙ Targets</button>
       <button class="btn primary" id="tkPrint">🖨 Print</button>
     </div>
+    <div id="tkSunNote" style="grid-column:1/-1;font-size:12px;color:#8896ab;margin-top:-4px"></div>
   </div>
   <div style="display:none"><span id="tkDate">—</span><span id="tkTeamInfo">—</span><span id="tkDays">—</span><span id="tkSalesSrc">entered in Targets</span><span id="tkSrc">—</span></div>
 
+  <div class="card" id="tkColCard" style="display:none;margin-bottom:16px">
+    <div class="card-h"><div><h3>Columns</h3><p>Untick a column to hide it in both tables (Team leads &amp; Agents) and in the print · saved in this browser</p></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="tkColAll">Show all</button><button class="btn primary" id="tkColClose">Done</button></div></div>
+    <div class="card-b"><div id="tkColList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px"></div></div>
+  </div>
+
   <div class="card" id="tkTgtCard" style="display:none;margin-bottom:16px">
-    <div class="card-h"><div><h3>Targets</h3><p>Same targets as the Team Ahsan tab · Per-day targets × working days (Mon–Sat) in the range · monthly targets prorated by days in range ÷ 30 · saved in this browser</p></div>
+    <div class="card-h"><div><h3>Targets</h3><p>Same targets as the Team Ahsan tab · Dials &amp; talk time: per-day target × days in the selected range excluding Sundays · monthly targets prorated by days in range ÷ 30 · saved in this browser</p></div>
       <div style="display:flex;gap:8px"><button class="btn" id="tkTgtDefault">Reset defaults</button><button class="btn primary" id="tkTgtSave">Save</button></div></div>
     <div class="card-b">
       <div class="tgt-grid">
@@ -1170,7 +1237,7 @@ table.team td.pos{color:var(--green);font-weight:700}table.team td.neg{color:var
   <div class="kpis" id="tkKpis"></div>
 
   <div class="card" style="margin-bottom:16px">
-    <div class="card-h"><div><h3>Team leads</h3><p>Click a team lead to see the agents under them · dials &amp; talk time from the KPI form Google Sheet · one entry per agent per date (latest form)</p></div><span class="badge b" id="tkTLCount">0</span></div>
+    <div class="card-h"><div><h3>Team leads</h3><p>Click a team lead to see the agents under them · dials &amp; talk time from the KPI form Google Sheet · one entry per agent per date (latest form) · target = per-day target × days in range excluding Sundays</p></div><span class="badge b" id="tkTLCount">0</span></div>
     <div class="tbl-wrap" style="max-height:none">
       <table class="cmp team">
         <thead>
@@ -2232,6 +2299,9 @@ const TEAM_AHSAN={dgm:'Ahsan',tls:[
   {name:'Usman Khalid',  agents:['Saad Sami','Saba Noor','Malaika Awan','Muhammad Abdullah']},
   {name:'Sufyaan Fareed',agents:['Muhammad Faheem Malik','Daniyal Nadeem']}
 ]};
+// KPI form name spellings that differ from the team list (form / Agent_Master spelling → team list spelling)
+const KZ_ALIAS={hadiyazaheer:'hadiyahzaheer'};
+const kzKey=n=>{const k=norm(n);return KZ_ALIAS[k]||k;};
 const TGT_DEF={calls:70,talk:50,visits:15,sales:800};        // calls & talk time per agent per day (KPI form), visits & sq ft per agent per month (TL targets: 800 sq ft / month / agent)
 let TGT=Object.assign({},TGT_DEF); try{Object.assign(TGT,JSON.parse(localStorage.getItem('cd_tm_tgt')||'{}'));}catch(e){}
 let SALES={}; try{SALES=JSON.parse(localStorage.getItem('cd_tm_sales')||'{}')||{};}catch(e){}   // key: agent|from|to → sq ft done
@@ -2264,7 +2334,7 @@ function renderTeam(){
   // per-agent actuals from MyHub + KPI form
   const simByName={}; DATA.agents.forEach(a=>simByName[norm(a.name)]=a.sim);
   const mh={}; ROWS.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;const k=norm(AG[r.sim]||'');const o=mh[k]||(mh[k]={c:0,t:0,days:0});o.c+=r.calls;o.t+=r.dur||0;o.days++;});
-  const vis={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=norm(r.name);vis[k]=(vis[k]||0)+(r.visits||0);});
+  const vis={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=kzKey(r.name);vis[k]=(vis[k]||0)+(r.visits||0);});
   const agents=[]; TEAM_AHSAN.tls.forEach(t=>{const tlValTgt=tvTLTarget(t.name,from,to); const agValTgt=t.agents.length?Math.round(tlValTgt/t.agents.length):0; t.agents.forEach(n=>{const k=norm(n), m=mh[k]||{c:0,t:0,days:0};
     const ct=TGT.calls*wd, tt=TGT.talk*wd, vt=Math.round(TGT.visits*monthFrac), st=Math.round(TGT.sales*monthFrac);
     const sd=SD_DATA.length?sdAgentSqft(k,from,to):+(SALES[tmSalesKey(k,from,to)]||0);
@@ -2350,17 +2420,18 @@ function renderTeamKpi(){
   const wd=workingDays(from,to), cd=calDays(from,to), monthFrac=cd/30;
   $('tkDate').textContent=from===to?dLong(from):`${dLong(from)} – ${dLong(to)}`;
   $('tkDays').textContent=`${wd} working days (Mon–Sat) · ${cd} calendar days`;
+  { const sun=cd-wd; $('tkSunNote').innerHTML=`Selected range: <b style="color:#e2e8f0">${cd}</b> days · <b style="color:var(--gold)">${sun}</b> Sunday${sun===1?'':'s'} · <b style="color:#e2e8f0">${wd}</b> working days (target days)`; }
   // TL dropdown
   const sel=$('tkTL'); if(sel.options.length<=1){TEAM_AHSAN.tls.forEach(t=>{const o=document.createElement('option');o.value=t.name;o.textContent=t.direct?`${t.name} (direct)`:t.name;sel.appendChild(o);});}
   sel.value=TK_TL; if(sel.value!==TK_TL){TK_TL='';sel.value='';}
   // targets panel
   $('tkgCalls').value=TGT.calls;$('tkgTalk').value=TGT.talk;$('tkgVisits').value=TGT.visits;$('tkgSales').value=TGT.sales;
   // per-agent actuals: dials, talk time (min) and visits all from the KPI form sheet (values as typed in the form)
-  const mh={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=norm(r.name);const o=mh[k]||(mh[k]={c:0,t:0,days:0});o.c+=r.dials||0;o.t+=r.talk||0;o.days++;});   // one entry per agent per date (the latest submission) — repeated forms for the same date are not double-counted
+  const mh={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=kzKey(r.name);const o=mh[k]||(mh[k]={c:0,t:0,days:0});o.c+=r.dials||0;o.t+=r.talk||0;o.days++;});   // one entry per agent per date (the latest submission) — repeated forms for the same date are not double-counted
   const simByName=mh;   // here: agents who filled the KPI form in the selected range
-  const vis={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=norm(r.name);vis[k]=(vis[k]||0)+(r.visits||0);});
+  const vis={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=kzKey(r.name);vis[k]=(vis[k]||0)+(r.visits||0);});
   const agents=[]; TEAM_AHSAN.tls.forEach(t=>{const tlValTgt=tvTLTarget(t.name,from,to); const agValTgt=t.agents.length?Math.round(tlValTgt/t.agents.length):0; t.agents.forEach(n=>{const k=norm(n), m=mh[k]||{c:0,t:0,days:0};
-    const ct=TGT.calls*wd, tt=TGT.talk*wd, vt=Math.round(TGT.visits*monthFrac), st=Math.round(TGT.sales*monthFrac);
+    const ct=TGT.calls*wd, tt=TGT.talk*wd, vt=Math.round(TGT.visits*monthFrac), st=Math.round(TGT.sales*monthFrac);   // dials & talk-time target = per-day target × days in the selected range excluding Sundays
     const sd=SD_DATA.length?sdAgentSqft(k,from,to):+(SALES[tmSalesKey(k,from,to)]||0);
     const vd2=sdAgentValue(k,from,to), vt2=agValTgt;
     const parts=[achPct(m.c,ct),achPct(m.t,tt),achPct(vis[k]||0,vt),sd>0||st>0?achPct(sd,st):null].filter(x=>x!=null);
@@ -2407,11 +2478,18 @@ function renderTeamKpi(){
     <td class="r sep">${fmt(a.st)}</td><td class="r">${SD_DATA.length?`<b>${fmt(a.sd)}</b>`:`<input class="sales-in" type="number" min="0" data-k="${esc(a.k)}" value="${a.sd||''}" placeholder="0">`}</td>${tmDiffCell(a.sdf)}
     <td class="r sep">${fmtRs(a.vt2)}</td><td class="r">${fmtRs(a.vd2)}</td>${tmDiffCell(a.vd2-a.vt2,false,fmtRs)}
     ${achCell(a.ach)}<td>${statusTag(a.ach)}</td><td><button class="rpt-btn" data-rtype="agent" data-rkey="${esc(a.k)}">📋 Report</button></td></tr>`).join('');
+  // heading shown only in the print / PDF
+  { const sun=cd-wd; $('tkPhSub').innerHTML=`The Vertical · ${TK_TL?'Team lead: <b>'+esc(TK_TL)+'</b>':'All team leads'} · Dials &amp; talk time from the KPI form · one entry per agent per date`;
+    $('tkPhRight').innerHTML=`<b>${from===to?dLong(from):dLong(from)+' – '+dLong(to)}</b><br>${cd} days · ${sun} Sunday${sun===1?'':'s'} · ${wd} working days<br>Target: ${fmt(TGT.calls)} dials &amp; ${fmt(TGT.talk)} min per agent per day`; }
+  if(typeof tkApplyCols==='function') tkApplyCols();
 }
 ['tkFrom','tkTo'].forEach(id=>$(id).addEventListener('change',()=>{$(id).dataset.manual='1';renderTeamKpi();}));
 $('tkTL').addEventListener('change',()=>{TK_TL=$('tkTL').value;renderTeamKpi();});
 $('tkReset').onclick=()=>{['tkFrom','tkTo'].forEach(id=>{$(id).dataset.manual='';});TK_TL='';TK_SORT={k:'ach',dir:-1};renderTeamKpi();};
 $('tkPrint').onclick=()=>window.print();
+// PDF / print of this tab = A4 landscape (set only while this tab is being printed, so other tabs keep their own page setup)
+window.addEventListener('beforeprint',()=>{const old=document.getElementById('tkPageCss'); if(old)old.remove(); if(!$('page-teamkpi').classList.contains('active')||$('rptModal').style.display!=='none')return; const st=document.createElement('style'); st.id='tkPageCss'; st.textContent='@page{size:A4 landscape;margin:9mm 8mm}'; document.head.appendChild(st);});
+window.addEventListener('afterprint',()=>{const old=document.getElementById('tkPageCss'); if(old)old.remove();});
 $('tkTgtBtn').onclick=()=>{const c=$('tkTgtCard');c.style.display=c.style.display==='none'?'':'none';};
 $('tkTgtSave').onclick=()=>{TGT={calls:+$('tkgCalls').value||0,talk:+$('tkgTalk').value||0,visits:+$('tkgVisits').value||0,sales:+$('tkgSales').value||0};try{localStorage.setItem('cd_tm_tgt',JSON.stringify(TGT));}catch(e){}renderTeam();};
 $('tkTgtDefault').onclick=()=>{TGT=Object.assign({},TGT_DEF);try{localStorage.removeItem('cd_tm_tgt');}catch(e){}renderTeam();};
@@ -2425,6 +2503,38 @@ $('tkAgBody').addEventListener('click',e=>{
 document.querySelectorAll('#tkAgTable thead th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;TK_SORT=TK_SORT.k===k?{k,dir:-TK_SORT.dir}:{k,dir:(k==='name'||k==='tl')?1:-1};renderTeamKpi();});
 $('tkAgBody').addEventListener('change',e=>{const inp=e.target.closest('.sales-in');if(!inp)return;const from=$('tkFrom').value,to=$('tkTo').value;const key=tmSalesKey(inp.dataset.k,from,to);if(inp.value==='')delete SALES[key];else SALES[key]=+inp.value||0;try{localStorage.setItem('cd_tm_sales',JSON.stringify(SALES));}catch(e2){}renderTeam();});
 
+// ---------- AHSAN TEAM - KPI: show / hide columns (both tables + print) ----------
+var TK_HIDE=new Set(); try{TK_HIDE=new Set(JSON.parse(localStorage.getItem('cd_tk_cols')||'[]'));}catch(e){}   // var: renderTeamKpi may run before this line
+function tkColLayout(tbl){   // leaf columns of a 2-row header: [{key,grp,sub,th(sub or single),gth(group th)}]
+  const r1=[...tbl.tHead.rows[0].cells], r2=[...tbl.tHead.rows[1].cells]; let j=0; const out=[];
+  const txt=th=>th.textContent.replace(/ [↑↓]$/,'').trim();
+  r1.forEach(th=>{ if(!th.dataset.cs)th.dataset.cs=th.colSpan; const n=+th.dataset.cs;
+    if(n>1){ for(let i=0;i<n;i++){const sth=r2[j++]; out.push({key:txt(th)+'|'+txt(sth),grp:txt(th),sub:txt(sth),th:sth,gth:th});} }
+    else out.push({key:txt(th)||'Report button',grp:'',sub:txt(th)||'Report button',th,gth:null}); });
+  if(out.length)out[0].lock=true;   // first column (name) always stays
+  return out;
+}
+function tkColTables(){return [$('tkTLBody').closest('table'),$('tkAgTable')];}
+function tkApplyCols(){
+  if(!TK_HIDE)return;
+  tkColTables().forEach(tbl=>{ const cols=tkColLayout(tbl), vis={};
+    cols.forEach((c,i)=>{ const hide=!c.lock&&TK_HIDE.has(c.key); c.th.style.display=hide?'none':''; if(c.gth){const v=vis[c.grp]||(vis[c.grp]={th:c.gth,n:0}); if(!hide)v.n++;}
+      [...tbl.tBodies,tbl.tFoot].forEach(sec=>{ if(!sec)return; [...sec.rows].forEach(tr=>{const td=tr.cells[i]; if(td)td.style.display=hide?'none':'';}); }); });
+    Object.values(vis).forEach(v=>{ v.th.style.display=v.n?'':'none'; if(v.n)v.th.colSpan=v.n; }); });
+  const b=$('tkColBtn'); if(b)b.textContent='▦ Columns'+(TK_HIDE.size?' ('+TK_HIDE.size+' hidden)':'');
+}
+function tkBuildColList(){
+  const groups=[], seen={}; tkColTables().forEach(tbl=>tkColLayout(tbl).forEach(c=>{ if(c.lock||seen[c.key])return; seen[c.key]=1; const g=c.grp||'Other columns'; let o=groups.find(x=>x.g===g); if(!o)groups.push(o={g,cols:[]}); o.cols.push(c); }));
+  groups.sort((a,b)=>(a.g==='Other columns')-(b.g==='Other columns'));
+  const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  $('tkColList').innerHTML=groups.map(o=>`<div class="cg"><b>${esc(o.g)}</b>${o.cols.map(c=>`<label><input type="checkbox" data-key="${esc(c.key)}" ${TK_HIDE.has(c.key)?'':'checked'}>${esc(c.sub)}</label>`).join('')}</div>`).join('');
+}
+function tkSaveCols(){try{localStorage.setItem('cd_tk_cols',JSON.stringify([...TK_HIDE]));}catch(e){}}
+$('tkColBtn').onclick=()=>{const c=$('tkColCard'); const open=c.style.display==='none'; if(open)tkBuildColList(); c.style.display=open?'':'none';};
+$('tkColClose').onclick=()=>{$('tkColCard').style.display='none';};
+$('tkColAll').onclick=()=>{TK_HIDE.clear();tkSaveCols();tkBuildColList();tkApplyCols();};
+$('tkColList').addEventListener('change',e=>{const i=e.target.closest('input[data-key]'); if(!i)return; if(i.checked)TK_HIDE.delete(i.dataset.key); else TK_HIDE.add(i.dataset.key); tkSaveCols(); tkApplyCols();});
+
 // ---------- PERFORMANCE REPORT ----------
 function openReport(type,key,src){try{
   if(!type||!key)return;
@@ -2434,15 +2544,15 @@ function openReport(type,key,src){try{
   const wd=workingDays(from,to), cd=calDays(from,to), mf=cd/30;
   const rows=ROWS||[], agents=(DATA&&DATA.agents)||[], agMap=AG||{}, kzRows=KZ||[];
   // calls & talk time: MyHub (Team Ahsan tab) or KPI form dials & minutes (Ahsan Team - KPI tab)
-  const callRows=isKpi?kzRows.map(r=>({d:r.d,calls:r.dials||0,dur:r.talk||0,_k:norm(r.name)})):rows.map(r=>({d:r.d,calls:r.calls,dur:r.dur,_k:norm(agMap[r.sim]||'')}));
+  const callRows=isKpi?kzRows.map(r=>({d:r.d,calls:r.dials||0,dur:r.talk||0,_k:kzKey(r.name)})):rows.map(r=>({d:r.d,calls:r.calls,dur:r.dur,_k:norm(agMap[r.sim]||'')}));
   // gather data
   let name='',role='',kpis=[];
   if(type==='tl'){
     const tl=TEAM_AHSAN.tls.find(t=>t.name===key);
     if(!tl){alert('TL not found: '+key);return;}
     name=tl.name; role='Team Lead'+(tl.direct?' (Direct to DGM)':'');
-    const mh={}; callRows.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;const k=r._k;const o=mh[k]||(mh[k]={c:0,t:0});o.c+=r.calls;o.t+=r.dur||0;});
-    const vis={}; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;vis[norm(r.name)]=(vis[norm(r.name)]||0)+(r.visits||0);});
+    const mh={}; callRows.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;const k=r._k;const o=mh[k]||(mh[k]={c:0,t:0,days:0});o.c+=r.calls;o.t+=r.dur||0;o.days++;});
+    const vis={}; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;vis[kzKey(r.name)]=(vis[kzKey(r.name)]||0)+(r.visits||0);});
     let mc=0,mt=0,vd=0,sd=0,ct=TGT.calls*wd*tl.agents.length,tt=TGT.talk*wd*tl.agents.length,vt=Math.round(TGT.visits*mf)*tl.agents.length,st=Math.round(TGT.sales*mf)*tl.agents.length;
     tl.agents.forEach(n=>{const k=norm(n),m=mh[k]||{c:0,t:0};mc+=m.c;mt+=m.t;vd+=vis[k]||0;sd+=SD_DATA.length?sdAgentSqft(k,from,to):+(SALES[tmSalesKey(k,from,to)]||0);});
     var valDone=0; tl.agents.forEach(n=>valDone+=sdAgentValue(norm(n),from,to));
@@ -2455,11 +2565,11 @@ function openReport(type,key,src){try{
     if(!agName){alert('Agent not found: '+key);return;}
     name=agName; role='Sales Agent · Team Lead: '+agTL;
     const mh={c:0,t:0,days:0}; callRows.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;if(r._k===agKey){mh.c+=r.calls;mh.t+=r.dur||0;mh.days++;}});
-    let vd=0; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;if(norm(r.name)===agKey)vd+=r.visits||0;});
+    let vd=0; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;if(kzKey(r.name)===agKey)vd+=r.visits||0;});
     const sd=SD_DATA.length?sdAgentSqft(agKey,from,to):+(SALES[tmSalesKey(agKey,from,to)]||0);
     const ct=TGT.calls*wd,tt=TGT.talk*wd,vt=Math.round(TGT.visits*mf),st=Math.round(TGT.sales*mf);
     var valDone2=sdAgentValue(agKey,from,to);
-    kpis=[{label:'Calls',done:mh.c,target:ct,unit:'',extra:mh.days+(isKpi?' KPI form days of ':' active days of ')+wd+' working days'},{label:'Talk Time',done:mh.t,target:tt,unit:'min',fmtD:hmFmt,fmtT:hmFmt},{label:'Client Visits',done:vd,target:vt,unit:''},{label:'Sales (sq ft)',done:sd,target:st,unit:'sq ft'},{label:'Sales (Value)',done:valDone2,target:0,unit:'Rs',fmtD:fmtRs,fmtT:fmtRs}];
+    kpis=[{label:'Calls',done:mh.c,target:ct,unit:'',extra:mh.days+(isKpi?' KPI form days of ':' active days of ')+wd+' working days'+(isKpi?' (Sundays excluded) — target = '+TGT.calls+' dials × '+wd+' days':'')},{label:'Talk Time',done:mh.t,target:tt,unit:'min',fmtD:hmFmt,fmtT:hmFmt},{label:'Client Visits',done:vd,target:vt,unit:''},{label:'Sales (sq ft)',done:sd,target:st,unit:'sq ft'},{label:'Sales (Value)',done:valDone2,target:0,unit:'Rs',fmtD:fmtRs,fmtT:fmtRs}];
   }
   // build report HTML
   const pct=kpis.map(k=>{const p=k.target>0?Math.round(k.done/k.target*100):null;return {...k,pct:p};});
