@@ -2311,6 +2311,13 @@ function tmDiffCell(v,dec,fmtFn){const f=fmtFn||(dec?fmt1:fmt);const cls=v>0?'po
 function achPct(done,target){return target>0?Math.min(150,done/target*100):null;}
 function achCell(p){if(p==null)return '<td class="sep" style="color:var(--soft)">—</td>';const c=p>=100?'var(--green)':p>=80?'var(--amber)':'var(--red)';return `<td class="sep"><span class="ach" style="--w:${Math.min(100,p)}%;--c:${c}"><i></i>${Math.round(p)}%</span></td>`;}
 function statusTag(p){if(p==null)return '';return p>=100?'<span class="st g">On target</span>':p>=80?'<span class="st a">Close</span>':'<span class="st r">Behind</span>';}
+// Ahsan Team - KPI: fixed target days for one agent in one month (e.g. joined mid-month). Months not listed use the normal formula (days excluding Sundays).
+const TK_DAY_OVR={ muhammadabdullah:{'2026-11':11} };   // Nov 2026: 11 days → 11×70 = 770 dials, 11×50 = 550 min
+function tkAgentDays(k,from,to){ const o=TK_DAY_OVR[k]; if(!o) return workingDays(from,to);
+  let n=0, y=+from.slice(0,4), m=+from.slice(5,7); const p=v=>String(v).padStart(2,'0');
+  while(`${y}-${p(m)}`<=to.slice(0,7)){ const ym=`${y}-${p(m)}`, a=ym+'-01'>from?ym+'-01':from, last=ym+'-'+p(new Date(y,m,0).getDate()), b=last<to?last:to;
+    const w=workingDays(a,b); n+=(ym in o)?Math.min(o[ym],w):w; m++; if(m>12){m=1;y++;} }
+  return n; }
 function workingDays(from,to){let n=0;for(let d=new Date(from+'T00:00:00');d<=new Date(to+'T00:00:00');d.setDate(d.getDate()+1)){if(d.getDay()!==0)n++;}return n;}
 function calDays(from,to){return Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/864e5)+1;}
 function tmSalesKey(k,from,to){return k+'|'+from+'|'+to;}
@@ -2431,12 +2438,12 @@ function renderTeamKpi(){
   const simByName=mh;   // here: agents who filled the KPI form in the selected range
   const vis={}; KZ.forEach(r=>{if(r.d<from||r.d>to)return;const k=kzKey(r.name);vis[k]=(vis[k]||0)+(r.visits||0);});
   const agents=[]; TEAM_AHSAN.tls.forEach(t=>{const tlValTgt=tvTLTarget(t.name,from,to); const agValTgt=t.agents.length?Math.round(tlValTgt/t.agents.length):0; t.agents.forEach(n=>{const k=norm(n), m=mh[k]||{c:0,t:0,days:0};
-    const ct=TGT.calls*wd, tt=TGT.talk*wd, vt=Math.round(TGT.visits*monthFrac), st=Math.round(TGT.sales*monthFrac);   // dials & talk-time target = per-day target × days in the selected range excluding Sundays
+    const awd=tkAgentDays(k,from,to), ct=TGT.calls*awd, tt=TGT.talk*awd, vt=Math.round(TGT.visits*monthFrac), st=Math.round(TGT.sales*monthFrac);   // dials & talk-time target = per-day target × days in the selected range excluding Sundays (TK_DAY_OVR = fixed days for an agent in a month)
     const sd=SD_DATA.length?sdAgentSqft(k,from,to):+(SALES[tmSalesKey(k,from,to)]||0);
     const vd2=sdAgentValue(k,from,to), vt2=agValTgt;
     const parts=[achPct(m.c,ct),achPct(m.t,tt),achPct(vis[k]||0,vt),sd>0||st>0?achPct(sd,st):null].filter(x=>x!=null);
     const ach=parts.length?parts.reduce((a,b)=>a+b,0)/parts.length:null;
-    agents.push({name:n,k,tl:t.name,inHub:k in simByName,mc:m.c,mt:m.t,days:m.days,ct,tt,cd:m.c-ct,td:m.t-tt,vd:vis[k]||0,vt,vdf:(vis[k]||0)-vt,st,sd,sdf:sd-st,vd2,vt2,ach});});});
+    agents.push({name:n,k,tl:t.name,inHub:k in simByName,mc:m.c,mt:m.t,days:m.days,awd,ct,tt,cd:m.c-ct,td:m.t-tt,vd:vis[k]||0,vt,vdf:(vis[k]||0)-vt,st,sd,sdf:sd-st,vd2,vt2,ach});});});
   const inTeam=agents.length, mapped=agents.filter(a=>a.inHub).length;
   $('tkTeamInfo').textContent=`${TEAM_AHSAN.tls.length} team leads · ${inTeam} agents · ${mapped} filled the KPI form${mapped<inTeam?' · '+(inTeam-mapped)+' with no KPI form in range':''}`;
   $('tkSalesSrc').textContent=SD_DATA.length?'Sales Done sheet ('+SD_DATA.length+' rows)':'entered in Targets';
@@ -2471,7 +2478,7 @@ function renderTeamKpi(){
   $('tkAgTitle').textContent=TK_TL?`Agents under ${TK_TL} (${list.length})`:`All agents in Ahsan Team - KPI (${list.length})`;
   $('tkAgCount').textContent=`${list.length} agents`;
   document.querySelectorAll('#tkAgTable thead th[data-k]').forEach(th=>{th.style.cursor='pointer';th.innerHTML=th.textContent.replace(/ [↑↓]$/,'')+(th.dataset.k===k?(dir<0?' ↓':' ↑'):'');});
-  $('tkAgBody').innerHTML=list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.inHub?'':' <span class="badge a" style="padding:2px 7px;font-size:10px">No KPI form</span>'}<small style="display:block;color:var(--muted);font-size:11px">${a.days} KPI form days</small></td><td>${esc(a.tl)}</td>
+  $('tkAgBody').innerHTML=list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.inHub?'':' <span class="badge a" style="padding:2px 7px;font-size:10px">No KPI form</span>'}<small style="display:block;color:var(--muted);font-size:11px">${a.days} KPI form days${a.awd!==wd?' · target '+a.awd+' days':''}</small></td><td>${esc(a.tl)}</td>
     <td class="r sep">${fmt(a.mc)}</td><td class="r">${fmt(a.ct)}</td>${tmDiffCell(a.cd)}
     <td class="r sep">${hmFmt(a.mt)}</td><td class="r">${hmFmt(a.tt)}</td>${tmDiffCell(a.td,false,hmFmt)}
     <td class="r sep">${fmt(a.vd)}</td><td class="r">${fmt(a.vt)}</td>${tmDiffCell(a.vdf)}
@@ -2554,6 +2561,7 @@ function openReport(type,key,src){try{
     const mh={}; callRows.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;const k=r._k;const o=mh[k]||(mh[k]={c:0,t:0,days:0});o.c+=r.calls;o.t+=r.dur||0;o.days++;});
     const vis={}; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;vis[kzKey(r.name)]=(vis[kzKey(r.name)]||0)+(r.visits||0);});
     let mc=0,mt=0,vd=0,sd=0,ct=TGT.calls*wd*tl.agents.length,tt=TGT.talk*wd*tl.agents.length,vt=Math.round(TGT.visits*mf)*tl.agents.length,st=Math.round(TGT.sales*mf)*tl.agents.length;
+    if(isKpi){const ad=tl.agents.reduce((a,n)=>a+tkAgentDays(norm(n),from,to),0);ct=TGT.calls*ad;tt=TGT.talk*ad;}
     tl.agents.forEach(n=>{const k=norm(n),m=mh[k]||{c:0,t:0};mc+=m.c;mt+=m.t;vd+=vis[k]||0;sd+=SD_DATA.length?sdAgentSqft(k,from,to):+(SALES[tmSalesKey(k,from,to)]||0);});
     var valDone=0; tl.agents.forEach(n=>valDone+=sdAgentValue(norm(n),from,to));
     var valTgt=tvTLTarget(tl.name,from,to);
@@ -2567,9 +2575,9 @@ function openReport(type,key,src){try{
     const mh={c:0,t:0,days:0}; callRows.forEach(r=>{if(r.d<from||r.d>to||r.calls==null)return;if(r._k===agKey){mh.c+=r.calls;mh.t+=r.dur||0;mh.days++;}});
     let vd=0; kzRows.forEach(r=>{if(r.d<from||r.d>to)return;if(kzKey(r.name)===agKey)vd+=r.visits||0;});
     const sd=SD_DATA.length?sdAgentSqft(agKey,from,to):+(SALES[tmSalesKey(agKey,from,to)]||0);
-    const ct=TGT.calls*wd,tt=TGT.talk*wd,vt=Math.round(TGT.visits*mf),st=Math.round(TGT.sales*mf);
+    const awd=isKpi?tkAgentDays(agKey,from,to):wd, ct=TGT.calls*awd,tt=TGT.talk*awd,vt=Math.round(TGT.visits*mf),st=Math.round(TGT.sales*mf);
     var valDone2=sdAgentValue(agKey,from,to);
-    kpis=[{label:'Calls',done:mh.c,target:ct,unit:'',extra:mh.days+(isKpi?' KPI form days of ':' active days of ')+wd+' working days'+(isKpi?' (Sundays excluded) — target = '+TGT.calls+' dials × '+wd+' days':'')},{label:'Talk Time',done:mh.t,target:tt,unit:'min',fmtD:hmFmt,fmtT:hmFmt},{label:'Client Visits',done:vd,target:vt,unit:''},{label:'Sales (sq ft)',done:sd,target:st,unit:'sq ft'},{label:'Sales (Value)',done:valDone2,target:0,unit:'Rs',fmtD:fmtRs,fmtT:fmtRs}];
+    kpis=[{label:'Calls',done:mh.c,target:ct,unit:'',extra:mh.days+(isKpi?' KPI form days of ':' active days of ')+wd+' working days'+(isKpi?' (Sundays excluded) — target = '+TGT.calls+' dials × '+awd+' days':'')},{label:'Talk Time',done:mh.t,target:tt,unit:'min',fmtD:hmFmt,fmtT:hmFmt},{label:'Client Visits',done:vd,target:vt,unit:''},{label:'Sales (sq ft)',done:sd,target:st,unit:'sq ft'},{label:'Sales (Value)',done:valDone2,target:0,unit:'Rs',fmtD:fmtRs,fmtT:fmtRs}];
   }
   // build report HTML
   const pct=kpis.map(k=>{const p=k.target>0?Math.round(k.done/k.target*100):null;return {...k,pct:p};});
